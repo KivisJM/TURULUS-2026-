@@ -1,92 +1,184 @@
-# TURULUS — стартовый проект
+# TURULUS — туристический путеводитель по Мегино-Кангаласскому улусу
 
-Первый этап: базовая структура frontend/backend, проверка API и подготовка PostgreSQL.
+TURULUS — веб-приложение, предназначенное для поиска и просмотра туристических мест Мегино-Кангаласского улуса.
 
-## Требования
+## Технологии
 
-- Python 3.11 или новее
-- Docker Desktop (для запуска PostgreSQL)
-- Современный браузер
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Python, FastAPI, Uvicorn
+- **База данных:** PostgreSQL
+- **Работа с базой данных:** SQLAlchemy, psycopg
+- **Запуск базы данных:** Docker Compose
 
-## 1. Подготовка настроек
+## Что потребуется
 
-В корневой папке проекта создайте `.env` на основе `.env.example`.
+Перед запуском установите:
 
-Windows PowerShell:
+1. **Python** (рекомендуется версия 3.11 или новее).
+2. **Docker Desktop**.
+3. **Git** (необязательно, нужен для получения и обновления исходного кода).
+
+На Windows запустите Docker Desktop и дождитесь, пока он полностью загрузится.
+
+## Первый запуск на Windows
+
+Все команды ниже выполняются в **PowerShell** из корневой папки проекта — там, где находятся папки `backend`, `frontend` и файл `docker-compose.yml`.
+
+### 1. Перейдите в папку проекта
+
+Укажите путь к своей папке `TURULUS`. Например:
+
+```powershell
+cd "C:\Users\ИмяПользователя\Documents\TURULUS"
+```
+
+### 2. Создайте файл настроек `.env`
+
+Выполните команду:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Linux/macOS:
+В `.env` находятся параметры подключения к PostgreSQL. Значение `POSTGRES_PASSWORD` должно совпадать с паролем в `DATABASE_URL`.
 
-```bash
-cp .env.example .env
-```
+**Не публикуйте `.env` и не отправляйте его другим людям.** Этот файл содержит пароль базы данных. В Git уже предусмотрено его исключение через `.gitignore`.
 
-Для локальной разработки замените `change_this_password` на свой пароль в `.env`.
+### 3. Запустите PostgreSQL через Docker
 
-## 2. Запуск PostgreSQL
+Убедитесь, что Docker Desktop запущен, затем выполните:
 
-Из корневой папки проекта:
-
-```bash
+```powershell
 docker compose up -d db
 ```
 
-Проверить контейнер:
+Эта команда запускает контейнер с базой данных в фоновом режиме.
 
-```bash
+Проверить состояние контейнера можно командой:
+
+```powershell
 docker compose ps
 ```
 
-## 3. Установка backend
-
-Откройте терминал в корневой папке проекта.
-
-Windows PowerShell:
+### 4. Создайте виртуальное окружение Python
 
 ```powershell
-py -m venv .venv
+python -m venv .venv
+```
+
+Активируйте его:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
-pip install -r backend/requirements.txt
 ```
 
-Linux/macOS:
+Если PowerShell запретит запуск сценария активации, выполните в этом же окне:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r backend/requirements.txt
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
-## 4. Запуск приложения
+Затем повторите команду активации.
 
-Из корневой папки:
+После успешной активации в начале строки PowerShell появится `(.venv)`.
 
-```bash
-uvicorn backend.main:app --reload
+### 5. Установите зависимости
+
+```powershell
+python -m pip install -r backend/requirements.txt
 ```
 
-Откройте в браузере:
+### 6. Запустите веб-сервер
 
-- Сайт: http://127.0.0.1:8000
-- Проверка API: http://127.0.0.1:8000/api/health
-- Проверка PostgreSQL: http://127.0.0.1:8000/api/health/db
-- Документация API: http://127.0.0.1:8000/docs
+```powershell
+python -m uvicorn backend.main:app --reload
+```
 
-Если PowerShell не разрешает активацию виртуального окружения, можно запустить `.venv\Scripts\python.exe -m pip install -r backend/requirements.txt`, а затем `.venv\Scripts\python.exe -m uvicorn backend.main:app --reload`.
+Дождитесь сообщения:
 
-## Что входит в этот этап
+```text
+Application startup complete.
+```
 
-- адаптивная стартовая страница;
-- демонстрационные карточки и фильтрация на JavaScript;
-- FastAPI с проверочным endpoint;
-- подключение SQLAlchemy к PostgreSQL;
-- Docker Compose для локальной базы данных.
+Не закрывайте это окно PowerShell, пока работаете с сайтом: в нём запущен сервер.
 
-Пока каталог использует демонстрационные данные в `frontend/js/app.js`. На следующем этапе перенесём объекты в PostgreSQL и будем получать их через API.
+### 7. Откройте сайт в браузере
+
+- **Главная страница:** http://127.0.0.1:8000
+- **Документация API:** http://127.0.0.1:8000/docs
+- **Проверка подключения к базе данных:** http://127.0.0.1:8000/api/health/db
+
+При успешном подключении к PostgreSQL проверка базы данных вернёт ответ со статусом `ok` и значением `connected`.
+
+## Как запускать сайт в следующий раз
+
+После первоначальной настройки повторно создавать `.env`, виртуальное окружение и устанавливать зависимости не нужно.
+
+1. Запустите **Docker Desktop** и дождитесь его готовности.
+2. Откройте PowerShell в корневой папке проекта.
+3. Запустите базу данных:
+
+   ```powershell
+   docker compose up -d db
+   ```
+
+4. Активируйте виртуальное окружение:
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+5. Запустите сервер:
+
+   ```powershell
+   python -m uvicorn backend.main:app --reload
+   ```
+
+6. Откройте в браузере http://127.0.0.1:8000.
+
+## Как остановить проект
+
+Чтобы остановить веб-сервер, перейдите в окно PowerShell, где он запущен, и нажмите:
+
+```text
+Ctrl + C
+```
+
+Чтобы остановить контейнер PostgreSQL, выполните:
+
+```powershell
+docker compose stop db
+```
 
 ## Важно
 
-Не публикуйте `.env` и не используйте демонстрационный пароль в рабочем окружении.
+- Адрес `127.0.0.1` доступен только на компьютере, где запущен сервер. Это локальный запуск, а не публикация сайта в интернете.
+- Не закрывайте окно с Uvicorn во время демонстрации сайта.
+- Не удаляйте Docker volume с данными PostgreSQL, если хотите сохранить содержимое базы.
+- Если меняете пароль PostgreSQL после первоначального создания базы, его нужно согласованно изменить и в самой базе, и в файле `.env`. Простое изменение `.env` не меняет пароль уже созданного пользователя PostgreSQL.
+- Каталог, карта и маршруты могут быть реализованы не полностью: README описывает запуск текущего прототипа, а не обещает наличие функций, которые ещё находятся в разработке.
+
+## Структура проекта
+
+```text
+TURULUS/
+├── backend/
+│   ├── main.py
+│   ├── database.py
+│   └── requirements.txt
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── app.js
+│   └── assets/
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+**TURULUS — Открывай. Планируй. Путешествуй.**
