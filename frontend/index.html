@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d32">
+  <meta name="description" content="TURULUS — туристический путеводитель по Мегино-Кангаласскому улусу.">
+  <title>TURULUS — открой свой улус</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">
+      <span class="brand-mark">🌲</span>
+      <span>TURULUS<small>ТУР УЛУС</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav class="nav" id="navigation">
+      <a class="active" href="#home">Главная</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#map">Карта</a>
+      <a href="#routes">Маршруты</a>
+      <a href="#about">О проекте</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">ТВОЙ ПУТЕВОДИТЕЛЬ ПО ЯКУТИИ</span>
+        <h1>Открой свой улус — начни путешествие!</h1>
+        <p>Исследуй природу, историю и культуру Мегино-Кангаласского улуса.</p>
+        <form class="search" id="searchForm">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Что вы ищете? Например, музеи..." aria-label="Поиск">
+          <button type="submit">Найти</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="categories" aria-label="Категории">
+        <button class="category" data-category="Природа"><span>⛰</span>Природные объекты</button>
+        <button class="category" data-category="История"><span>🏛</span>Исторические места</button>
+        <button class="category" data-category="Культура"><span>🏺</span>Культура и музеи</button>
+        <button class="category" data-category="Отдых"><span>🌳</span>Места отдыха</button>
+        <button class="category" data-category="Бизнес"><span>⌂</span>Местный бизнес</button>
+      </section>
+
+      <section class="section" id="catalog">
+        <div class="section-heading">
+          <div><h2>Популярные места</h2><p>Интересные точки для начала путешествия</p></div>
+          <button class="text-button" id="showAll">Смотреть все →</button>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="Все">Все места</button>
+          <button class="filter" data-filter="Природа">Природа</button>
+          <button class="filter" data-filter="История">История</button>
+          <button class="filter" data-filter="Культура">Культура</button>
+          <button class="filter" data-filter="Отдых">Отдых</button>
+        </div>
+        <div class="content-grid">
+          <div class="places-grid" id="placesGrid">
+            <div class="loading">Загружаем демонстрационные карточки…</div>
+          </div>
+          <aside class="map-preview" id="map">
+            <div class="map-heading">Карта мест</div>
+            <p>Здесь появится интерактивная карта объектов улуса.</p>
+            <div class="map-water"></div>
+            <span class="map-pin pin-one">●</span><span class="map-pin pin-two">●</span><span class="map-pin pin-three">●</span>
+            <div class="map-note">📍 Карта будет подключена на следующем этапе</div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <span class="eyebrow">О ПРОЕКТЕ</span>
+        <h2>TURULUS — больше, чем карта</h2>
+        <p>Единый цифровой путеводитель по Мегино-Кангаласскому улусу. Находи интересные места, знакомься с местной культурой и планируй поездки в одном удобном сервисе.</p>
+      </section>
+      <section class="about secondary" id="routes">
+        <span class="eyebrow">ПЛАНИРУЙ ПОЕЗДКИ</span>
+        <h2>Твои маршруты — в одном месте</h2>
+        <p>В будущем здесь можно будет собирать достопримечательности в собственные маршруты и сохранять план путешествия.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="container footer-inner"><strong>🌲 TURULUS · ТУР УЛУС</strong><span>Открой свой улус — начни путешествие!</span><span id="apiStatus">Проверяем соединение с сервером…</span></div></footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>
